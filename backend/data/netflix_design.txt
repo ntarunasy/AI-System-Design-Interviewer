@@ -1,0 +1,25 @@
+## Netflix Design Overview
+
+**Functional Requirements**  
+User auth, browse/search, stream videos, recommendations.[web:8]  
+
+**Non-Functional Requirements**  
+Low latency streaming, scale to 50M peak users, 95-99% cache hit.[web:8]  
+
+**Capacity Estimation**  
+1.25M RPS peak browse, petabytes of viewing data.[web:8]  
+
+**High-Level Design**  
+CDN edge caches, microservices for encoding/personalization.[web:8]  
+
+**Database Choices**  
+Cassandra (50+ clusters) for viewing history/timelines.[web:8]  
+
+**Caching Strategy**  
+EVCache/Redis at edges/regions for content/metadata.[web:8][web:15]  
+
+**Scaling Strategy**  
+Open Connect CDN, auto-scaling, sharding by title/user.[web:8][web:15]  
+
+**Bottlenecks**  
+Cache misses on new releases; bandwidth for pushes.[web:15]  

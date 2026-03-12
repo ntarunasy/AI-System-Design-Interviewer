@@ -1,0 +1,25 @@
+## Twitter Design Overview
+
+**Functional Requirements**  
+Users post tweets (280 chars + media), follow others, view home timelines, user timelines, and search tweets.[web:1][web:3]  
+
+**Non-Functional Requirements**  
+p99 latency <300-500ms for reads, high availability during spikes, eventual consistency for timelines.[web:1][web:4]  
+
+**Capacity Estimation**  
+300M DAUs generate ~500M tweets/day; store ~5PB/year with media.[web:3][web:4]  
+
+**High-Level Design**  
+Fan-out writes for celebrities (push to followers' timelines), pull for others; services for timelines, search, notifications.[web:3][web:4]  
+
+**Database Choices**  
+SQL for users/follows (e.g., MySQL), NoSQL (Cassandra) for tweets/timelines.[web:4]  
+
+**Caching Strategy**  
+Redis/Memcached for hot tweets, timelines (LRU eviction, 20% popular tweets cached).[web:2][web:4]  
+
+**Scaling Strategy**  
+Read replicas, sharding by user ID, Kafka for async fan-out, multi-region.[web:4][web:5]  
+
+**Bottlenecks**  
+Cache misses spike read latency; database hot spots from popular users.[web:4]  
