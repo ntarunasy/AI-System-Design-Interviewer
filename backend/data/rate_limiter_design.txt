@@ -1,0 +1,25 @@
+## Rate Limiter Design Overview
+
+**Functional Requirements**  
+Throttle per user/IP/API key (e.g., 100 req/min).[web:10]  
+
+**Non-Functional Requirements**  
+Sub-ms latency, scale to millions RPS.[web:10][web:23]  
+
+**Capacity Estimation**  
+Track billions counters/sec with TTL windows.[web:10]  
+
+**High-Level Design**  
+Token bucket or sliding window middleware.[web:10]  
+
+**Database Choices**  
+Rarely used; configs in MySQL.[web:10]  
+
+**Caching Strategy**  
+Redis cluster for counters (atomic incr, expire).[web:10]  
+
+**Scaling Strategy**  
+Sticky routing or Redis cluster sharding.[web:10]  
+
+**Bottlenecks**  
+Redis hotspots on popular keys; clock skew.[web:10]  

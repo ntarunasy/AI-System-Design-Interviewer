@@ -1,0 +1,25 @@
+## URL Shortener Design Overview
+
+**Functional Requirements**  
+Shorten long URLs, redirect shorts to originals, custom aliases.[web:9][web:22]  
+
+**Non-Functional Requirements**  
+High availability, low latency redirects, generate billions shorts.[web:22]  
+
+**Capacity Estimation**  
+30M users, billions URLs/year, 4TB cache for 20% hot data.[web:9][web:22]  
+
+**High-Level Design**  
+Base62 encoding for IDs, key generation service.[web:22]  
+
+**Database Choices**  
+NoSQL (DynamoDB) or sharded MySQL for mappings.[web:22]  
+
+**Caching Strategy**  
+Cache-aside Redis (lazy load, 30 partitions).[web:9]  
+
+**Scaling Strategy**  
+Consistent hashing, horizontal sharding by short code.[web:9]  
+
+**Bottlenecks**  
+Collision in encodings; heavy reads on popular links.[web:22]  

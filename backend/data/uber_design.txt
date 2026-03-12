@@ -1,0 +1,25 @@
+## Uber Design Overview
+
+**Functional Requirements**  
+Riders request rides, drivers accept, real-time tracking, payments, ratings.[web:13][web:16]  
+
+**Non-Functional Requirements**  
+Low latency matching (<100ms), 99.99% availability, handle geo-queries.[web:16]  
+
+**Capacity Estimation**  
+4M drivers (1M active peak), 200K location updates/sec, millions of trips/day.[web:19]  
+
+**High-Level Design**  
+Match engine shards by geo-cells (S2 library), services for trips, notifications.[web:13][web:16]  
+
+**Database Choices**  
+MySQL/PostgreSQL for trips/users, NoSQL for locations/events.[web:16]  
+
+**Caching Strategy**  
+Redis for driver locations, active trips (geo-hashing).[web:16]  
+
+**Scaling Strategy**  
+Geo-sharding, read replicas, consistent hashing, auto-scaling pods per region.[web:16][web:19]  
+
+**Bottlenecks**  
+Hot regions overload shards; proximity searches cross boundaries.[web:16]  

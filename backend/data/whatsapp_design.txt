@@ -1,0 +1,25 @@
+## WhatsApp Design Overview
+
+**Functional Requirements**  
+1:1/group chats (up to 100), message delivery/status, media sharing.[web:7][web:14]  
+
+**Non-Functional Requirements**  
+Low latency delivery, high availability, message ordering, 24/7 uptime.[web:7]  
+
+**Capacity Estimation**  
+~1B users, 100B messages/day (~5TB media), 24K RPS.[web:7]  
+
+**High-Level Design**  
+XMPP protocol, message queues for routing, end-to-end encryption.[web:14][web:20]  
+
+**Database Choices**  
+PostgreSQL for users/chats, Cassandra for messages.[web:7]  
+
+**Caching Strategy**  
+Redis for sessions, recent messages/profiles.[web:7]  
+
+**Scaling Strategy**  
+Sharding by user ID, load balancers, CDN for media.[web:7][web:20]  
+
+**Bottlenecks**  
+High write volume; group chat fan-out.[web:20]  

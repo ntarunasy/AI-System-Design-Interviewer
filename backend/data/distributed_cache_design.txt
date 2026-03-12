@@ -1,0 +1,25 @@
+## Distributed Cache Design Overview
+
+**Functional Requirements**  
+Get/put/expire keys, eviction policies (LRU).[web:11]  
+
+**Non-Functional Requirements**  
+Low latency, horizontal scale, high availability.[web:11]  
+
+**Capacity Estimation**  
+Petabytes, millions ops/sec.[web:11]  
+
+**High-Level Design**  
+Client-side hashing to nodes, write-through/aside.[web:11]  
+
+**Database Choices**  
+N/A (pure cache); backing store optional.[web:11]  
+
+**Caching Strategy**  
+Multi-level (L1 local, L2 distributed like Redis/Memcached).[web:11]  
+
+**Scaling Strategy**  
+Consistent hashing for rebalance, replicas per partition.[web:11]  
+
+**Bottlenecks**  
+Hot keys overload nodes; rehashing on scale.[web:11]  
