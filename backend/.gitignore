@@ -3,3 +3,9 @@ venv/
 .env
 
 .DS_Store
+
+chunks.pkl
+
+faiss_index.bin  
+
+.venv/
