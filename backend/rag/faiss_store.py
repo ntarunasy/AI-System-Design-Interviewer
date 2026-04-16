@@ -3,8 +3,9 @@ import numpy as np
 import pickle
 import os
 
-Index_Path = "faiss_index.bin"
-Chunks_Path = "chunks.pkl"
+_BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+Index_Path = os.path.join(_BASE_DIR, "faiss_index.bin")
+Chunks_Path = os.path.join(_BASE_DIR, "chunks.pkl")
 
 def build_and_save_index(embeddings: np.ndarray,chunks: list[str]):
     dim = embeddings.shape[1]
